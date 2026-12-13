@@ -1,0 +1,391 @@
+/* Contact: mobile-first (one column), two columns from 900px up.
+   Uses the same variables as Hero and About. */
+
+.contact {
+  padding-block: clamp(3rem, 3.5vw, 5rem);
+  overflow-x: clip; /* the offset outline on the form must never cause sideways scroll */
+  text-align: left;
+}
+
+/* ----- Heading area ----- */
+.contact__header {
+  max-width: 40rem;
+}
+
+.contact__eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  margin-bottom: 1.5rem;
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+}
+
+.contact__number {
+  color: var(--color-accent);
+}
+
+.contact__rule {
+  width: 1.2rem;
+  height: 1px;
+  background-color: var(--color-accent);
+  transform-origin: left center;
+}
+
+.contact__title {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: clamp(2.6rem, 6vw, 4.5rem);
+  line-height: 1.02;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+  color: var(--color-ink);
+}
+.contact__title em {
+  color: var(--color-accent);
+}
+
+
+.contact__intro {
+  max-width: 34rem;
+  margin-top: 1.25rem;
+  font-size: clamp(1.02rem, 1.3vw, 1.15rem);
+  line-height: 1.55;
+  color: var(--color-ink-soft);
+  text-wrap: pretty;
+}
+
+/* ----- Layout ----- */
+.contact__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  row-gap: 3rem;
+  align-items: start;
+  max-width: 44rem; /* phones and tablets: comfortable line length */
+  margin-top: clamp(2.5rem, 5vw, 4rem);
+}
+
+.contact__info {
+  min-width: 0;
+}
+
+/* ----- Availability pill ----- */
+.contact__availability {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  max-width: 100%;
+  padding: 0.5rem 1rem 0.5rem 0.85rem;
+  border: 1px solid var(--color-line);
+  border-radius: 999px;
+  font-size: 0.72rem;
+  line-height: 1.3;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--color-ink-soft);
+}
+
+.contact__dot {
+  position: relative;
+  flex: none;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background-color: var(--color-online);
+}
+
+.contact__dot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background-color: inherit;
+  animation: contact-pulse 2.4s ease-out infinite;
+}
+
+@keyframes contact-pulse {
+  0% {
+    transform: scale(1);
+    opacity: 0.6;
+  }
+  70%,
+  100% {
+    transform: scale(2.8);
+    opacity: 0;
+  }
+}
+
+/* ----- Contact rows ----- */
+.contact__list {
+  margin: 1.75rem 0 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--color-line);
+}
+
+.contact__item {
+  border-bottom: 1px solid var(--color-line);
+}
+
+.contact__link {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.95rem 0.5rem;
+  color: inherit;
+  text-decoration: none;
+  transition: background-color 0.3s ease;
+}
+
+a.contact__link:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: -2px;
+}
+
+.contact__icon {
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 1px solid var(--color-line);
+  border-radius: 50%;
+  color: var(--color-accent);
+  transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+}
+
+.contact__icon svg {
+  width: 1.1rem;
+  height: 1.1rem;
+}
+
+.contact__text {
+  display: grid;
+  gap: 0.15rem;
+  min-width: 0;
+}
+
+.contact__label {
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-ink-soft);
+}
+
+.contact__value {
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--color-ink);
+  overflow-wrap: anywhere; /* long emails and URLs wrap instead of overflowing */
+}
+
+.contact__arrow {
+  display: grid;
+  width: 1rem;
+  height: 1rem;
+  color: var(--color-accent);
+  opacity: 0.45;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+a.contact__link:focus-visible .contact__arrow {
+  opacity: 1;
+  transform: translate(2px, -2px);
+}
+
+@media (hover: hover) {
+  a.contact__link:hover {
+    background-color: color-mix(in srgb, var(--color-blush) 30%, transparent);
+  }
+
+  a.contact__link:hover .contact__icon {
+    border-color: var(--color-accent);
+    background-color: var(--color-accent);
+    color: var(--color-paper);
+  }
+
+  a.contact__link:hover .contact__arrow {
+    opacity: 1;
+    transform: translate(2px, -2px);
+  }
+}
+
+.contact__note {
+  max-width: 28rem;
+  margin-top: 2rem;
+  line-height: 1.55;
+  color: var(--color-ink-soft);
+}
+
+/* ----- Form panel ----- */
+.contact__form {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  gap: 1.35rem;
+  min-width: 0;
+  padding: clamp(1.4rem, 3.2vw, 2.5rem);
+  background-color: var(--color-paper);
+  border: 1px solid var(--color-line);
+  border-radius: 1.25rem;
+  box-shadow: 0 30px 55px -30px rgba(80, 40, 40, 0.25), 0 8px 22px rgba(80, 40, 40, 0.06);
+}
+
+/* Thin burgundy outline nudged down and right: the same detail as the About image */
+.contact__form::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border: 1px solid rgba(107, 29, 46, 0.3);
+  border-radius: inherit;
+  transform: translate(0.6rem, 0.6rem);
+}
+
+.field {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.field__label {
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--color-ink-soft);
+}
+
+.field__control {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 0.9rem 1rem;
+  font: inherit;
+  font-size: 1rem; /* 16px+ stops iOS zooming into the field */
+  color: var(--color-ink);
+  background-color: transparent; /* fallback */
+  background-color: color-mix(in srgb, var(--color-blush) 28%, transparent);
+  border: 1px solid var(--color-line);
+  border-radius: 0.75rem;
+  transition: border-color 0.25s ease, background-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.field__control::placeholder {
+  color: var(--color-ink-soft);
+  opacity: 0.65;
+}
+
+.field__control--area {
+  min-height: 9rem;
+  line-height: 1.5;
+  resize: vertical;
+}
+
+@media (hover: hover) {
+  .field__control:hover {
+    border-color: rgba(107, 29, 46, 0.4);
+  }
+}
+
+.field__control:focus {
+  outline: none;
+  border-color: var(--color-accent);
+  background-color: var(--color-paper);
+  box-shadow: 0 0 0 3px rgba(107, 29, 46, 0.12);
+}
+
+.field__control[aria-invalid="true"] {
+  border-color: var(--color-error, #b42318);
+}
+
+.field__error {
+  font-size: 0.85rem;
+  line-height: 1.35;
+  color: var(--color-error, #b42318);
+}
+
+.contact__submit {
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  padding: 0.9rem 1.6rem;
+  font: inherit;
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--color-paper);
+  background-color: var(--color-accent);
+  border: 1px solid var(--color-accent);
+  border-radius: 999px;
+  cursor: pointer;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, opacity 0.25s ease;
+}
+
+.contact__submit svg {
+  width: 0.95em;
+  height: 0.95em;
+}
+
+@media (hover: hover) {
+  .contact__submit:hover:not(:disabled) {
+    transform: translateY(-1px);
+    box-shadow: 0 10px 22px -10px rgba(107, 29, 46, 0.55);
+  }
+}
+
+.contact__submit:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
+.contact__submit:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}
+
+.contact__feedback {
+  font-size: 0.9rem;
+  line-height: 1.45;
+  color: var(--color-ink-soft);
+}
+
+.contact__feedback:empty {
+  display: none;
+}
+
+.contact__feedback--error {
+  color: var(--color-error, #b42318);
+}
+
+/* ----- Small phones: full-width button, tighter offset outline ----- */
+@media (max-width: 519px) {
+  .contact__submit {
+    justify-self: stretch;
+  }
+
+  .contact__form::before {
+    transform: translate(0.4rem, 0.4rem);
+  }
+}
+
+/* ----- Desktop: info on the left, form on the right ----- */
+@media (min-width: 900px) {
+  .contact__grid {
+    max-width: none;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    column-gap: clamp(3rem, 7vw, 7rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .contact__dot::after {
+    animation: none;
+  }
+
+  .contact__submit,
+  .contact__arrow,
+  .contact__icon {
+    transition: none;
+  }
+}

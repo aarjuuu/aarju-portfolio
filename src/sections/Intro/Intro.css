@@ -1,0 +1,33 @@
+.intro {
+  --intro-bg:#6b1d2e;
+
+  position: fixed;
+  inset: 0;
+  z-index: 100; 
+  display: grid;
+  place-items: center;
+  padding: 1.5rem;
+  background-color: var(--intro-bg);
+  color: var(--color-bg);
+}
+
+
+.intro__greeting {
+  grid-area: 1 / 1;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(1.5rem, 4vw, 3.5rem);
+  line-height: 1.3;
+  text-align: center;
+  visibility: hidden;
+}
+
+.intro__greeting.is-active {
+  visibility: visible;
+}
+
+.intro__greeting[lang="ne"] {
+  font-family: var(--font-devanagari);
+  font-style: normal;
+}
