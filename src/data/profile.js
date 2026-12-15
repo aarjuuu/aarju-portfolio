@@ -23,7 +23,7 @@ export const profile = {
       "I enjoy turning ideas into thoughtful digital experiences, exploring how things work, and building for the web.",
     primaryCta: { label: "Download CV", href: CV },
     secondaryCta: { label: "Let's Connect", href: "#contact" },
-    availability: "Available for opportunities",
+    availability: "Available for work",
     location: { label: "Based in Banepa, Nepal", href: "#contact" },
     scrollHint: { label: "Scroll to get to know me", href: "#about" },
   },
@@ -51,12 +51,12 @@ export const profile = {
   
 
     contact: {
-    number: "06",
+    number: "05",
     label: "Contact",
     headingStart: "Get in",
     headingAccent: "touch.",
     intro: "Have an opportunity or an idea? I'd love to hear from you.",
-    availability: "Open to internship opportunities",
+    availability: "Open to New Opportunities",
     note: "",
     phone: "9761735638",
     formEndpoint: "",

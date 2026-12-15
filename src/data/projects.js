@@ -11,7 +11,7 @@ export const projects = [
     description: "A book discovery platform that helps users explore books and find personalized recommendations. ",
     image: "",
     imageAlt: "Preview of Readify",
-    github: "https://github.com/your-username/readify",
+    github: "",
     demo: "https://readify-indol.vercel.app/", 
     color: "#6b1d2e", 
   },

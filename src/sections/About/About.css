@@ -104,8 +104,9 @@
 @media (min-width: 900px) {
   .about__grid {
     grid-template-columns: minmax(0, 0.85fr) minmax(0, 1fr);
-    grid-template-areas: "visual text";
+    grid-template-areas: "visual eyebrow""visual text";
     column-gap: clamp(3rem, 8vw, 8rem);
+    row-gap: 0;
   }
 
   .about__visual {
@@ -124,13 +125,24 @@
   transform-origin: center center;
 }
 
+
 @media (max-width: 899px) {
-  .about__text {
-    text-align: center;
+  .about__grid {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 2rem;
   }
 
   .about__eyebrow {
-    justify-content: center;
+    justify-content: flex-start;
+    margin-bottom: 0;
+  }
+
+  .about__visual {
+    margin-inline: auto;
+  }
+
+  .about__text {
+    text-align: center;
   }
 
   .about__title {

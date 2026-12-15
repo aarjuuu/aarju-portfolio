@@ -54,6 +54,12 @@ const smoothZoom = useSpring(zoom, {
       viewport={{ once: true, amount: 0.2 }}
     >
 
+      <motion.p className="about__eyebrow" variants={revealUp}>
+          <span className="about__number">{about.number}</span>
+          <motion.span className="about__rule" variants={revealLine} aria-hidden="true" />
+          {about.eyebrow}
+        </motion.p>
+
       <motion.figure className="about__visual" variants={revealFade}>
           {about.image ? (
             <img className="about__photo" src={about.image} alt={about.imageAlt} />
@@ -67,13 +73,6 @@ const smoothZoom = useSpring(zoom, {
         </motion.figure>
         
         <div className="about__text">
-          <motion.p className="about__eyebrow" variants={revealUp}>
-          <span className="about__number">{about.number}</span>
-          <motion.span className="about__rule" variants={revealLine} aria-hidden="true" />
-          {about.eyebrow}
-        </motion.p>
-
-
           <motion.h2 id="about-title" className="about__title" variants={revealUp}>
             {about.heading}
           </motion.h2>
