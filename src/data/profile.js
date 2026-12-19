@@ -21,7 +21,7 @@ export const profile = {
     name: "Aarju Taujale",
     intro:
       "I enjoy turning ideas into thoughtful digital experiences, exploring how things work, and building for the web.",
-    primaryCta: { label: "Download CV", href: CV },
+    primaryCta: { label: "Download CV", href: CV, download: "Aarju_Taujale_CV.pdf" },
     secondaryCta: { label: "Let's Connect", href: "#contact" },
     availability: "Available for work",
     location: { label: "Based in Banepa, Nepal", href: "#contact" },

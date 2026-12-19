@@ -42,7 +42,7 @@ export default function Hero({ ready }) {
             </motion.p>
 
             <motion.div className="hero__actions" variants={fadeUp}>
-              <Button href={hero.primaryCta.href} variant="solid">
+              <Button href={hero.primaryCta.href} download={hero.primaryCta.download} variant="solid">
                 {hero.primaryCta.label}
               </Button>
               <Button href={hero.secondaryCta.href} variant="outline" icon="up-right">

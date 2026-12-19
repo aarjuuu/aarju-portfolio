@@ -6,11 +6,11 @@ const icons = {
   "up-right": ArrowUpRight,
 };
 
-export default function Button({ href, variant = "solid", icon, children }) {
+export default function Button({ href, variant = "solid", icon, children , download}) {
   const Icon = icon ? icons[icon] : null;
 
   return (
-    <a className={`button button--${variant}`} href={href}>
+    <a className={`button button--${variant}`} href={href} download={download}>
       {children}
       {Icon && <Icon />}
     </a>
