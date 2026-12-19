@@ -1,7 +1,8 @@
 import portraitImage from "../assets/image/portrait.jpg";
 import aboutImage from "../assets/image/about.jpeg";
-import CV from "../assets/aarju_taujale.pdf";
 import AT from "../assets/image/AT.png";
+
+const CV = "/Aarju_Taujale_CV.pdf";
 
 export const profile = {
   name: "Aarju Taujale",
