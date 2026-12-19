@@ -10,7 +10,8 @@ export default function Button({ href, variant = "solid", icon, children , downl
   const Icon = icon ? icons[icon] : null;
 
   return (
-    <a className={`button button--${variant}`} href={href} download={download}>
+    <a className={`button button--${variant}`} href={href}
+    download={href.endsWith(".pdf") ? "Aarju Taujale CV.pdf" : undefined}>
       {children}
       {Icon && <Icon />}
     </a>
